@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Manager Dashboard{% endblock %}
+
+{% block content %}
+<h1>Manager Dashboard</h1>
+<p class="muted">Oversee your customers and tasks.</p>
+<div class="dashboard-grid">
+    <div class="dash-card">
+        <h3>Team status</h3>
+        <p>2 customers active, 0 escalations.</p>
+    </div>
+    <div class="dash-card">
+        <h3>Next reviews</h3>
+        <p>Schedule check-ins for the upcoming week.</p>
+    </div>
+    <div class="dash-card">
+        <h3>Quick actions</h3>
+        <p>Share updates or approve new customer requests.</p>
+    </div>
+</div>
+{% endblock %}
+

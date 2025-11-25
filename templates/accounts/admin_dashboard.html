@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p class="muted">You have full control over the system.</p>
+<div class="dashboard-grid">
+    <div class="dash-card">
+        <h3>Platform health</h3>
+        <p>All services are operational.</p>
+    </div>
+    <div class="dash-card">
+        <h3>User management</h3>
+        <p>Use Django admin to add new admins or edit users.</p>
+    </div>
+    <div class="dash-card">
+        <h3>Security</h3>
+        <p>Remember to rotate the superuser credentials regularly.</p>
+    </div>
+</div>
+{% endblock %}
+

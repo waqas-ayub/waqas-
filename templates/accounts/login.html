@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Role Auth{% endblock %}
+
+{% block content %}
+<h1>Welcome back</h1>
+<p class="muted">Sign in to jump straight into your dashboard.</p>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div>
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+    </div>
+    <div>
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+    </div>
+    <button type="submit">Login</button>
+</form>
+<p class="muted">Need an account? <a href="{% url 'signup' %}">Sign up now</a>.</p>
+{% endblock %}
+

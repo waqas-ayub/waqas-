@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Sign up | Role Auth{% endblock %}
+
+{% block content %}
+<h1>Create an account</h1>
+<p class="muted">Choose Customer or Manager to access the respective dashboard.</p>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+        <div>
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <div class="muted" style="color:#b91c1c;">{{ field.errors|striptags }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <button type="submit">Create account</button>
+</form>
+<p class="muted">Already registered? <a href="{% url 'login' %}">Login here</a>.</p>
+{% endblock %}
+
