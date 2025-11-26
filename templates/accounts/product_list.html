@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+<h1>Featured products</h1>
+<p class="muted">Browse the catalog after signing in.</p>
+<div class="dashboard-grid">
+    {% for product in products %}
+        <div class="dash-card" style="background:#fff; border:1px solid #e5e7eb;">
+            {% if product.featured %}
+                <p style="font-size:0.8rem; font-weight:700; color:#4f46e5; margin:0;">Featured</p>
+            {% endif %}
+            <h3 style="margin-bottom:0.5rem;">{{ product.name }}</h3>
+            <p class="muted" style="margin-bottom:0.75rem;">{{ product.description }}</p>
+            <strong>${{ product.price }}</strong>
+            <p class="muted">In stock: {{ product.inventory }}</p>
+        </div>
+    {% empty %}
+        <p>No products yet. Ask an admin to add some in Django admin.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+

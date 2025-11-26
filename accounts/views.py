@@ -5,10 +5,10 @@ from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views import View
-from django.views.generic import TemplateView
+from django.views.generic import ListView, TemplateView
 
 from .forms import RoleRestrictedUserCreationForm, StyledAuthenticationForm
-from .models import CustomUser
+from .models import CustomUser, Product
 
 
 def _get_dashboard_url(user: CustomUser) -> str:
@@ -71,5 +71,11 @@ class ManagerDashboardView(RoleProtectedTemplateView):
 class AdminDashboardView(RoleProtectedTemplateView):
     template_name = 'accounts/admin_dashboard.html'
     required_role = CustomUser.Roles.ADMIN
+
+
+class ProductListView(LoginRequiredMixin, ListView):
+    template_name = 'accounts/product_list.html'
+    model = Product
+    context_object_name = 'products'
 
 # Create your views here.

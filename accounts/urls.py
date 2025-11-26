@@ -7,6 +7,7 @@ from .views import (
     CustomLoginView,
     DashboardRouterView,
     ManagerDashboardView,
+    ProductListView,
     signup_view,
 )
 
@@ -19,5 +20,6 @@ urlpatterns = [
     path('dashboard/customer/', CustomerDashboardView.as_view(), name='customer-dashboard'),
     path('dashboard/manager/', ManagerDashboardView.as_view(), name='manager-dashboard'),
     path('dashboard/admin/', AdminDashboardView.as_view(), name='admin-dashboard'),
+    path('shop/', ProductListView.as_view(), name='product-list'),
 ]
 
